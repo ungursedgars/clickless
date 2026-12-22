@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>GSB Services – quote request demo by CLICKLESS</title>
+<style>
+  :root { --y:#F7C325; --ink:#16171a; --muted:#5d6068; --bg:#f6f4ef; --line:#e2ded4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  .demo-bar { background:#00F0D0; color:#000; font-size:14px; text-align:center; padding:8px 14px; }
+  .demo-bar b { font-weight:700; }
+  header.hero { background:linear-gradient(rgba(14,15,18,.78),rgba(14,15,18,.78)), repeating-linear-gradient(135deg,#3a3326 0 22px,#332d22 22px 44px); color:#fff; padding:28px 6vw 64px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.08em; font-size:18px; }
+  .logo svg { width:30px; height:30px; }
+  .hero h1 { font-size:clamp(32px,5vw,54px); font-weight:500; line-height:1.15; margin:56px 0 12px; max-width:640px; }
+  .hero p { font-size:18px; max-width:560px; color:#e8e6e0; margin:0 0 26px; }
+  .btn { display:inline-block; background:var(--y); color:#000; font-weight:700; letter-spacing:.06em; text-transform:uppercase; font-size:14px; padding:14px 26px; border:0; border-radius:2px; cursor:pointer; text-decoration:none; }
+  .btn:hover { filter:brightness(.95); }
+  .new { position:relative; }
+  .new::after { content:"NEW"; position:absolute; top:-10px; right:-12px; background:#00F0D0; color:#000; font-size:10px; font-weight:700; padding:2px 6px; border-radius:8px; letter-spacing:.05em; }
+  section.wrap { max-width:1080px; margin:0 auto; padding:56px 6vw; }
+  .grid { display:grid; grid-template-columns: 1.1fr .9fr; gap:44px; align-items:start; }
+  @media (max-width: 860px) { .grid { grid-template-columns:1fr; } }
+  h2 { font-size:30px; font-weight:600; margin:0 0 6px; }
+  .sub { color:var(--muted); margin:0 0 24px; }
+  form { background:#fff; border:1px solid var(--line); border-top:4px solid var(--y); padding:26px; border-radius:4px; }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  input, select, textarea { width:100%; font:inherit; padding:11px 12px; border:1px solid #cfcabd; border-radius:3px; background:#fff; }
+  textarea { min-height:96px; resize:vertical; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width: 520px) { .row { grid-template-columns:1fr; } }
+  form .btn { width:100%; margin-top:20px; }
+  .note { font-size:13px; color:var(--muted); margin-top:10px; text-align:center; }
+  .how { counter-reset:s; list-style:none; padding:0; margin:0; }
+  .how li { counter-increment:s; position:relative; padding:0 0 22px 52px; }
+  .how li::before { content:counter(s); position:absolute; left:0; top:0; width:34px; height:34px; border-radius:50%; background:var(--ink); color:var(--y); display:grid; place-items:center; font-weight:700; }
+  .how b { display:block; }
+  .how span { color:var(--muted); font-size:15px; }
+  /* result */
+  #result { display:none; }
+  #result.on { display:block; }
+  .phones { display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:20px; }
+  @media (max-width: 720px) { .phones { grid-template-columns:1fr; } }
+  .phone { background:#101114; border-radius:30px; padding:14px; max-width:330px; margin:0 auto; width:100%; box-shadow:0 12px 30px rgba(0,0,0,.18); }
+  .screen { background:#f2f2f6; border-radius:20px; min-height:340px; padding:16px 14px; font-size:14px; }
+  .who { text-align:center; font-size:12px; color:#777; margin-bottom:12px; }
+  .bubble { background:#e5e5ea; border-radius:16px; padding:10px 13px; margin:0 30px 8px 0; white-space:pre-line; }
+  .mail { background:#fff; border-radius:12px; padding:12px 14px; white-space:pre-line; }
+  .mail .h { font-weight:700; margin-bottom:6px; }
+  .cap { text-align:center; font-weight:600; margin:12px 0 0; }
+  .cap small { display:block; font-weight:400; color:var(--muted); }
+  footer { background:var(--ink); color:#bbb; padding:30px 6vw; font-size:14px; }
+  footer a { color:#fff; }
+  .made { background:#000; color:#ddd; text-align:center; padding:22px 6vw; font-size:14px; }
+  .made a { color:#00F0D0; }
+</style>
+</head>
+<body>
+
+<div class="demo-bar"><b>Demo for GSB Services</b>, made by CLICKLESS. Nothing you type here is sent anywhere. Try the form below.</div>
+
+<header class="hero">
+  <div class="logo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#F7C325" stroke-width="2.4" stroke-linecap="round"><path d="M4 20 15 9"/><path d="M20 20 9 9"/><path d="M12 6l3 3 4-4-3-3z"/><path d="M12 6 9 9 5 5l3-3z"/></svg>
+    GSB SERVICES
+  </div>
+  <h1>Your trusted neighborhood handyman.</h1>
+  <p>Do you have a TO DO list that keeps growing? Let me take care of it for you.</p>
+  <a class="btn new" href="#estimate">Request a free estimate</a>
+</header>
+
+<section class="wrap" id="estimate">
+  <div class="grid">
+    <div>
+      <h2>Request a free estimate</h2>
+      <p class="sub">Tell us about the job. You'll get a reply right away, and we'll call you back.</p>
+      <form id="f" autocomplete="off">
+        <div class="row">
+          <div><label for="n">Your name</label><input id="n" required placeholder="Jane Miller"></div>
+          <div><label for="p">Phone</label><input id="p" required placeholder="(573) 555-0142" inputmode="tel"></div>
+        </div>
+        <label for="t">What do you need done?</label>
+        <select id="t">
+          <option>Repair (doors, fences, gates)</option>
+          <option>Painting</option>
+          <option>Remodeling / renovation</option>
+          <option>Deck or porch</option>
+          <option>Something else</option>
+        </select>
+        <label for="d">Describe the job</label>
+        <textarea id="d" placeholder="Back porch railing is loose and two boards are rotten."></textarea>
+        <label for="w">When suits you?</label>
+        <select id="w">
+          <option>As soon as possible</option>
+          <option>This week</option>
+          <option>Next week</option>
+          <option>No rush, just want a price</option>
+        </select>
+        <button class="btn" type="submit">Send my request</button>
+        <p class="note">Demo only: no message is actually sent.</p>
+      </form>
+    </div>
+    <div>
+      <h2 style="font-size:22px">How it works</h2>
+      <p class="sub">Added to the website you already have.</p>
+      <ol class="how">
+        <li><b>A customer fills in the form</b><span>Day or night, from a phone or computer.</span></li>
+        <li><b>You get a text in seconds</b><span>Name, phone, the job and when it suits them. Tap the number to call back.</span></li>
+        <li><b>The customer hears back at once</b><span>An automatic reply tells them you got it, so they stop calling around.</span></li>
+      </ol>
+    </div>
+  </div>
+
+  <div id="result">
+    <h2 style="margin-top:46px">This is what happens next</h2>
+    <p class="sub">Both messages arrive within seconds of pressing "Send".</p>
+    <div class="phones">
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="who">Text message · now</div>
+          <div class="bubble" id="sms"></div>
+        </div></div>
+        <p class="cap">Your phone<small>a text with everything you need to call back</small></p>
+      </div>
+      <div>
+        <div class="phone"><div class="screen">
+          <div class="who">Email · now</div>
+          <div class="mail" id="mail"></div>
+        </div></div>
+        <p class="cap">Your customer<small>an automatic reply, so they stop calling around</small></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  GSB SERVICES · 8 Hale Rd, Sikeston, MO 63801 · 573-212-3972 · gsbhandyman4@gmail.com
+</footer>
+<div class="made">
+  Demo made by <a href="https://clickless.lv/en/">CLICKLESS</a>. First month free, no contract, no card needed.
+  Questions? Reply to our email or write to <a href="mailto:info@clickless.lv">info@clickless.lv</a>.
+</div>
+
+<script>
+  const v = id => document.getElementById(id).value.trim();
+  document.getElementById('f').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = v('n') || 'Jane Miller', phone = v('p') || '(573) 555-0142';
+    const job = v('t'), desc = v('d') || 'No details given.', when = v('w');
+    const first = name.split(' ')[0];
+    document.getElementById('sms').textContent =
+      'New estimate request (GSB website)\n' + name + ' · ' + phone + '\n' + job + '\n"' + desc + '"\nWhen: ' + when;
+    document.getElementById('mail').innerHTML = '';
+    const h = document.createElement('div'); h.className = 'h'; h.textContent = 'GSB Services: we got your request';
+    const b = document.createElement('div');
+    b.textContent = 'Hi ' + first + ',\n\nThanks for reaching out to GSB Services. Your request for "' + job.toLowerCase() +
+      '" is in, and we will call you at ' + phone + ' soon.\n\nNeed it sooner? Call 573-212-3972.\n\nGSB Services, Sikeston MO';
+    document.getElementById('mail').append(h, b);
+    const r = document.getElementById('result'); r.classList.add('on');
+    r.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+</script>
+</body>
+</html>
