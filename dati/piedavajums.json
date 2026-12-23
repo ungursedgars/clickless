@@ -14,6 +14,8 @@
     {"id": "ikdiena", "nosaukums": "Klienti, komanda un ikdiena", "isi": "Rezervācijas, pieteikumi, grafiki, uzdevumi un brīdinājumi telefonā.", "ikona": "team"}
   ],
 
+  "sakumlapas_piemeri": ["rekinu-bots", "bankas-izraksts", "rezervaciju-bots", "cenas-atlikumi", "darba-grafiki", "pieteikumi"],
+
   "risinajumi": [
     {"id": "rekinu-bots", "joma": "dokumenti", "statuss": "gatavs", "paka": "rekinu-bots",
      "nosaukums": "Rēķinu bots", "kam": "Jebkuram uzņēmumam, kas saņem rēķinus un čekus",

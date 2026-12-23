@@ -29,7 +29,7 @@ T_ALL = {
         'sakums': 'Sākums', 'sazinaties': 'Sazināties', 'logo_aria': 'CLICKLESS sākums',
         'nav_aria': 'Galvenā navigācija', 'tema': 'Mainīt gaišo/tumšo režīmu', 'izvelne': 'Izvēlne',
         'valoda': 'English', 'valoda_isi': 'EN', 'valoda_kods': 'en',
-        'kajene_apraksts': 'Automatizācija mazajiem uzņēmumiem Latvijā.',
+        'kajene_apraksts': 'Mākslīgais intelekts un automatizācija mazajiem uzņēmumiem.',
         'kajene_firma': '© 2026 CLICKLESS · SIA "UNG STORE", reģ. Nr. 50203319651',
         'lapas': 'Lapas', 'informacija': 'Informācija', 'kontakti': 'Kontakti',
         'privatums': 'Privātuma politika', 'noteikumi': 'Lietošanas noteikumi', 'atsauksme': 'Atstāt atsauksmi',
@@ -63,7 +63,7 @@ T_ALL = {
         'sakums': 'Home', 'sazinaties': 'Contact us', 'logo_aria': 'CLICKLESS home',
         'nav_aria': 'Main navigation', 'tema': 'Switch light/dark mode', 'izvelne': 'Menu',
         'valoda': 'Latviski', 'valoda_isi': 'LV', 'valoda_kods': 'lv',
-        'kajene_apraksts': 'Automation for small businesses in Latvia.',
+        'kajene_apraksts': 'AI and automation for small businesses.',
         'kajene_firma': '© 2026 CLICKLESS · SIA "UNG STORE", reg. No. 50203319651',
         'lapas': 'Pages', 'informacija': 'Information', 'kontakti': 'Contact',
         'privatums': 'Privacy policy', 'noteikumi': 'Terms of use', 'atsauksme': None,
@@ -287,7 +287,23 @@ def gen_cta():
   </section>''' % (T['cta_h'], T['cta_p'], T['sazinaties'])
 
 
-GEN = {'jomas': gen_jomas, 'pakas_isi': gen_pakas_isi, 'nozares_saites': gen_nozares_saites,
+def risinajuma_kartite(r):
+    o = ['        <article class="solution" id="%s">' % r['id'],
+         '          %s' % statuss(r['statuss']),
+         '          <h3>%s</h3>' % e(r['nosaukums']),
+         '          <p class="sol-for"><span>%s</span> %s</p>' % (T['kam_der'], e(r['kam'])),
+         '          <p>%s</p>' % e(r['apraksts'])]
+    if r.get('paka'):
+        o.append('          <a class="link-more" href="boti.html#%s">%s</a>' % (r['paka'], T['cena_detalas']))
+    o.append('        </article>')
+    return '\n'.join(o)
+
+
+def gen_piemeri():
+    return '\n'.join(['      <div class="solutions">'] + [risinajuma_kartite(SOL[i]) for i in D['sakumlapas_piemeri']] + ['      </div>'])
+
+
+GEN = {'piemeri': gen_piemeri, 'jomas': gen_jomas, 'pakas_isi': gen_pakas_isi, 'nozares_saites': gen_nozares_saites,
        'pakas': gen_pakas, 'cta': gen_cta}
 
 
@@ -312,14 +328,7 @@ def lapa_risinajumi():
         o.append('      <div class="section-head"><h2 class="area-title">%s%s</h2><p class="lead">%s</p></div>' % (ikona(j['ikona']), e(j['nosaukums']), e(j['isi'])))
         o.append('      <div class="solutions">')
         for r in [r for r in D['risinajumi'] if r['joma'] == j['id']]:
-            o.append('        <article class="solution" id="%s">' % r['id'])
-            o.append('          %s' % statuss(r['statuss']))
-            o.append('          <h3>%s</h3>' % e(r['nosaukums']))
-            o.append('          <p class="sol-for"><span>%s</span> %s</p>' % (T['kam_der'], e(r['kam'])))
-            o.append('          <p>%s</p>' % e(r['apraksts']))
-            if r.get('paka'):
-                o.append('          <a class="link-more" href="boti.html#%s">%s</a>' % (r['paka'], T['cena_detalas']))
-            o.append('        </article>')
+            o.append(risinajuma_kartite(r))
         o += ['      </div>', '    </div>', '  </section>', '']
     o += ['{{gen:cta}}', '</main>']
     return '\n'.join(o)
